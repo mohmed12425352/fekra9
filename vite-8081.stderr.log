@@ -1,0 +1,41 @@
+ReferenceError: createServerFn is not defined
+    at eval (C:\Users\mohme\Documents\Codex\2026-08-09\p-g-hg\work\fekradesign\src\lib\recording-sync.functions.ts:544:37)
+    ... 8 lines matching cause stack trace ...
+    at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:913:3) {
+  cause: ReferenceError: createServerFn is not defined
+      at eval (C:\Users\mohme\Documents\Codex\2026-08-09\p-g-hg\work\fekradesign\src\lib\recording-sync.functions.ts:544:37)
+      at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:913:3)
+      at async ModuleRunner.directRequest (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:1146:59)
+      at async ModuleRunner.cachedRequest (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:1053:73)
+      at async eval (C:\Users\mohme\Documents\Codex\2026-08-09\p-g-hg\work\fekradesign\src\routes\api\public\webhooks\zoom.ts:3:1)
+      at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:913:3)
+      at async ModuleRunner.directRequest (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:1146:59)
+      at async ModuleRunner.cachedRequest (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:1053:73)
+      at async eval (C:\Users\mohme\Documents\Codex\2026-08-09\p-g-hg\work\fekradesign\src\routeTree.gen.ts:98:1)
+      at async ESModulesEvaluator.runInlinedModule (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/module-runner.js:913:3),
+  status: 500,
+  statusText: undefined,
+  headers: undefined,
+  data: undefined,
+  body: undefined,
+  unhandled: true
+}
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: UNKNOWN: unknown error, scandir 'C:\Users\mohme\Documents\Codex\2026-08-09\p-g-hg\work\fekradesign\.output'
+Emitted 'error' event on FSWatcher instance at:
+    at FSWatcher._handleError (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/chunks/config.js:14117:148)
+    at NodeFsHandler$1._boundHandleError (file:///C:/Users/mohme/Documents/Codex/2026-08-09/p-g-hg/work/fekradesign/node_modules/vite/dist/node/chunks/config.js:13075:46)
+    at ReaddirpStream.emit (node:events:509:28)
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -4094,
+  code: 'UNKNOWN',
+  syscall: 'scandir',
+  path: 'C:\\Users\\mohme\\Documents\\Codex\\2026-08-09\\p-g-hg\\work\\fekradesign\\.output'
+}
+
+Node.js v24.18.0

@@ -1,0 +1,335 @@
+src\integrations\lovable\index.ts:4:import { supabase } from "../supabase/client";
+src\integrations\lovable\index.ts:31:        await supabase.auth.setSession(result.tokens);
+src\components\support\SupportInbox.tsx:2:import { supabase } from "@/integrations/supabase/client";
+src\components\support\SupportInbox.tsx:61:  const typingChannelRef = useRef<ReturnType<typeof supabase.channel> | null>(null);
+src\components\support\SupportInbox.tsx:91:      const { data } = await supabase
+src\components\support\SupportInbox.tsx:98:    const ch = supabase
+src\components\support\SupportInbox.tsx:109:    const typingCh = supabase.channel(`support-typing-${activeId}`, { config: { broadcast: { self: false } } });
+src\components\support\SupportInbox.tsx:121:      supabase.removeChannel(ch);
+src\components\support\SupportInbox.tsx:123:      supabase.removeChannel(typingCh);
+src\components\support\SupportInbox.tsx:158:    const { error } = await supabase.from("support_messages").insert({
+src\components\support\SupportInbox.tsx:177:    const { error: upErr } = await supabase.storage
+src\components\support\SupportInbox.tsx:181:    const { data: pub } = supabase.storage.from("support-attachments").getPublicUrl(path);
+src\components\support\SupportInbox.tsx:182:    const { error } = await supabase.from("support_messages").insert({
+src\components\support\SupportInbox.tsx:212:    const { error } = await supabase
+src\components\support\SupportInbox.tsx:223:    await supabase.from("support_messages").insert({
+src\lib\bundle.functions.ts:3:import { createClient } from "@supabase/supabase-js";
+src\lib\bundle.functions.ts:68:      const supabase = createClient(supabaseUrl, supabaseKey, {
+src\lib\bundle.functions.ts:72:      const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+src\lib\bundle.functions.ts:79:      const { data: courses } = await supabase
+src\lib\bundle.functions.ts:88:      const { data: enrolls } = await supabase
+src\lib\bundle.functions.ts:114:      const { error: insErr } = await supabase.from("bundle_orders" as never).insert({
+src\lib\balance-notifications.functions.ts:2:import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
+src\lib\balance-notifications.functions.ts:169:    const { supabase, userId } = context
+src\lib\balance-notifications.functions.ts:170:    const { data: roles } = await supabase.from('user_roles').select('role').eq('user_id', userId)
+src\lib\balance-notifications.functions.ts:174:    const { supabaseAdmin } = await import('@/integrations/supabase/client.server')
+src\lib\balance-notifications.functions.ts:178:      results.push(await sendOne(supabaseAdmin as any, item, userId))
+src\lib\admin-users.functions.ts:2:import { supabaseAdmin } from "@/integrations/supabase/client.server";
+src\lib\admin-users.functions.ts:3:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\admin-users.functions.ts:18:    const { data: roles, error: roleErr } = await supabaseAdmin
+src\lib\admin-users.functions.ts:36:      del(supabaseAdmin.from("lesson_progress").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:37:      del(supabaseAdmin.from("user_devices").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:38:      del(supabaseAdmin.from("enrollments").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:39:      del(supabaseAdmin.from("orders").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:40:      del(supabaseAdmin.from("reviews").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:41:      del(supabaseAdmin.from("chat_messages").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:42:      del(supabaseAdmin.from("chat_message_reads").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:43:      del(supabaseAdmin.from("notification_reads").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:44:      del(supabaseAdmin.from("notifications").delete().eq("target_user_id", target)),
+src\lib\admin-users.functions.ts:45:      del(supabaseAdmin.from("user_roles").delete().eq("user_id", target)),
+src\lib\admin-users.functions.ts:56:    await supabaseAdmin.from("profiles").delete().eq("id", target);
+src\lib\admin-users.functions.ts:59:    const { error: delErr } = await supabaseAdmin.auth.admin.deleteUser(target);
+src\lib\admin-users.functions.ts:63:    await supabaseAdmin.from("admin_actions_log").insert({
+src\lib\admin-moderator.functions.ts:2:import { supabaseAdmin } from "@/integrations/supabase/client.server";
+src\lib\admin-moderator.functions.ts:3:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\admin-moderator.functions.ts:25:    const { data: roles } = await supabaseAdmin
+src\lib\admin-moderator.functions.ts:32:    const { data: existingProfile } = await supabaseAdmin
+src\lib\admin-moderator.functions.ts:41:      const { error: updErr } = await supabaseAdmin.auth.admin.updateUserById(userId, {
+src\lib\admin-moderator.functions.ts:47:      const { data: newUser, error: createErr } = await supabaseAdmin.auth.admin.createUser({
+src\lib\admin-moderator.functions.ts:59:    const { error: roleErr } = await supabaseAdmin
+src\lib\bunny.functions.ts:3:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\dns-check.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\dns-check.functions.ts:54:    const { supabase, userId } = context;
+src\lib\dns-check.functions.ts:55:    const { data: isAdmin } = await supabase.rpc("has_role", {
+src\lib\google-meet.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\invoice.server.ts:3:import type { SupabaseClient } from '@supabase/supabase-js'
+src\lib\inactive-users.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\inactive-users.functions.ts:8:  const { data: isAdmin, error } = await context.supabase.rpc("has_role", {
+src\lib\inactive-users.functions.ts:24:    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\inactive-users.functions.ts:34:      const { data: res, error } = await supabaseAdmin.auth.admin.listUsers({ page, perPage: 200 });
+src\lib\inactive-users.functions.ts:46:    const { data: profiles, error: pErr } = await supabaseAdmin
+src\lib\inactive-users.functions.ts:52:    const { data: adminRoles } = await supabaseAdmin
+src\lib\inactive-users.functions.ts:105:    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\inactive-users.functions.ts:115:      const { data: roles } = await supabaseAdmin
+src\lib\inactive-users.functions.ts:124:      const { data: prof } = await supabaseAdmin
+src\lib\inactive-users.functions.ts:134:          supabaseAdmin.from("lesson_progress").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:135:          supabaseAdmin.from("user_devices").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:136:          supabaseAdmin.from("enrollments").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:137:          supabaseAdmin.from("orders").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:138:          supabaseAdmin.from("reviews").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:139:          supabaseAdmin.from("chat_messages").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:140:          supabaseAdmin.from("chat_message_reads").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:141:          supabaseAdmin.from("notification_reads").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:142:          supabaseAdmin.from("notifications").delete().eq("target_user_id", target),
+src\lib\inactive-users.functions.ts:143:          supabaseAdmin.from("user_roles").delete().eq("user_id", target),
+src\lib\inactive-users.functions.ts:145:        await supabaseAdmin.from("profiles").delete().eq("id", target);
+src\lib\inactive-users.functions.ts:146:        const { error: delErr } = await supabaseAdmin.auth.admin.deleteUser(target);
+src\lib\inactive-users.functions.ts:149:        await supabaseAdmin.from("admin_actions_log").insert({
+src\lib\kashier.functions.ts:3:import { createClient } from "@supabase/supabase-js";
+src\lib\kashier.functions.ts:4:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\kashier.functions.ts:224:      const supabase = createClient(supabaseUrl, supabaseKey, {
+src\lib\kashier.functions.ts:228:      const { data: claimsData, error: claimsError } = await supabase.auth.getClaims(token);
+src\lib\kashier.functions.ts:235:      const { data: course } = await supabase
+src\lib\kashier.functions.ts:245:        const { data: coupon } = await supabase.rpc("validate_coupon", { _code: data.couponCode });
+src\lib\kashier.functions.ts:259:      const { data: existing } = await supabase
+src\lib\kashier.functions.ts:270:      } = await supabase.auth.getUser();
+src\lib\kashier.functions.ts:285:      const { error: orderErr } = await supabase.from("orders").insert({
+src\lib\invoice.functions.ts:2:import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware'
+src\lib\invoice.functions.ts:3:import { supabaseAdmin } from '@/integrations/supabase/client.server'
+src\lib\invoice.functions.ts:13:    const { supabase, userId } = context
+src\lib\invoice.functions.ts:14:    const { data: roles } = await supabase.from('user_roles').select('role').eq('user_id', userId)
+src\lib\invoice.functions.ts:17:    return await enqueueInvoiceForOrder(supabaseAdmin as any, data.orderId)
+src\integrations\supabase\auth-attacher.ts:2:import { supabase } from './client'
+src\integrations\supabase\auth-attacher.ts:4:  const { data } = await supabase.auth.getSession();
+src\routes\admin_.balance-notifications.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\admin_.balance-notifications.tsx:21:    const { data: { session } } = await supabase.auth.getSession();
+src\routes\admin_.balance-notifications.tsx:23:    const { data: isAdmin } = await supabase.rpc("has_role", { _user_id: session.user.id, _role: "admin" });
+src\routes\admin_.balance-notifications.tsx:76:        supabase.from("profiles").select("id, name, email").order("name"),
+src\routes\admin_.balance-notifications.tsx:77:        supabase.from("courses").select("id, title").order("title"),
+src\routes\admin_.balance-notifications.tsx:91:      const { data, error } = await supabase
+src\routes\admin.tsx:4:import { supabase } from "@/integrations/supabase/client";
+src\routes\admin.tsx:235:    const channel = supabase
+src\routes\admin.tsx:242:      supabase.removeChannel(channel);
+src\routes\admin.tsx:276:    const { data } = await supabase.storage.from("payment-screenshots").createSignedUrl(path, 60);
+src\routes\admin.tsx:525:                        const { error } = await supabase
+src\routes\admin.tsx:668:                          const { error } = await supabase
+src\routes\admin.tsx:1000:    const { data: devices, error } = await supabase
+src\routes\admin.tsx:1012:      const { data: profs } = await supabase
+src\routes\admin.tsx:1037:    const { error } = await supabase.rpc("admin_reset_user_devices", { _user_id: userId });
+src\routes\admin.tsx:1050:    const { error } = await supabase.from("user_devices").delete().eq("id", id);
+src\routes\admin.tsx:1464:                  const { error: upErr } = await supabase.storage
+src\routes\admin.tsx:1468:                  const { data } = supabase.storage.from("course-assets").getPublicUrl(path);
+src\routes\admin.tsx:1499:                  const { error: upErr } = await supabase.storage
+src\routes\admin.tsx:1503:                  const { data } = supabase.storage.from("course-assets").getPublicUrl(path);
+src\routes\admin.tsx:1532:                  const { error: upErr } = await supabase.storage
+src\routes\admin.tsx:1537:                  const { data } = supabase.storage.from("course-assets").getPublicUrl(path);
+src\routes\admin.tsx:1595:                  const { error: upErr } = await supabase.storage
+src\routes\admin.tsx:1600:                  const { data } = supabase.storage.from("course-assets").getPublicUrl(path);
+src\routes\admin.tsx:1644:      const { data: profs } = await supabase
+src\routes\admin.tsx:1804:    const { data, error } = await supabase.rpc("admin_list_active_users", { _minutes: mins } as any);
+src\routes\admin.tsx:1951:    const { data: uid, error } = await supabase.rpc("find_user_id_by_email", { _email: trimmed });
+src\routes\admin.tsx:1962:    const { error: insErr } = await supabase
+src\routes\admin.tsx:1986:    const { error } = await supabase
+src\routes\admin.tsx:2106:    const ch = supabase.channel(`online-users-${adminId}-${Date.now()}`, { config: { presence: { key: adminId } } });
+src\routes\admin.tsx:2119:    return () => { supabase.removeChannel(ch); };
+src\routes\admin.tsx:2123:    const { data } = await supabase
+src\routes\admin.tsx:2133:    const { data: reads } = await supabase
+src\routes\admin.tsx:2139:      ? await supabase.from("profiles").select("id,name,email").in("id", userIds)
+src\routes\admin.tsx:2156:    const { data: logs } = await supabase
+src\routes\admin.tsx:2220:      const { data: enr, error: enrErr } = await supabase
+src\routes\admin.tsx:2248:        const r = await supabase.from("notifications").insert({ ...base, target_user_id: null });
+src\routes\admin.tsx:2251:        const r = await supabase.from("notifications").insert({ ...base, target_user_id: target });
+src\routes\admin.tsx:2255:        const r = await supabase.from("notifications").insert(rows);
+src\routes\admin.tsx:2272:        const { data: sess } = await supabase.auth.getSession();
+src\routes\admin.tsx:2320:    const { error } = await supabase.from("notifications").delete().eq("id", id);
+src\routes\admin.tsx:2331:      const { data: sess } = await supabase.auth.getSession();
+src\routes\admin.tsx:2392:    const { data, error } = await supabase.rpc("delete_old_chat_messages", { _days: days });
+src\routes\admin.tsx:2735:    const { error } = await supabase.rpc("set_enrollment_banned", {
+src\routes\admin.tsx:2749:    const { error } = await supabase
+src\routes\admin.tsx:2757:      const { data: c } = await supabase
+src\routes\admin.tsx:2763:      await supabase.from("courses").update({ students_count: next }).eq("id", courseId);
+src\routes\admin.tsx:2839:    const { error } = await supabase.rpc("set_user_banned", { _user_id: student.id, _banned: true });
+src\routes\admin.tsx:2842:      await supabase.from("admin_actions_log").insert({
+src\routes\admin.tsx:2855:    const { error } = await supabase.rpc("set_user_banned", { _user_id: student.id, _banned: false });
+src\routes\admin.tsx:2857:    await supabase.rpc("admin_reset_user_devices", { _user_id: student.id });
+src\routes\admin.tsx:2859:      await supabase.from("admin_actions_log").insert({
+src\routes\admin.tsx:2926:    const { error } = await supabase
+src\routes\admin.tsx:3013:    const { data: rows } = await supabase
+src\routes\admin.tsx:3023:        ? supabase.rpc("get_profile_directory", { _ids: userIds })
+src\routes\admin.tsx:3026:        ? supabase.from("courses").select("id,title,slug").in("id", courseIds)
+src\routes\admin.tsx:3036:    const { data: allCourses } = await supabase.from("courses").select("id,title").order("title");
+src\routes\admin.tsx:3044:    const { error } = await supabase.from("reviews").update({ is_approved: true }).eq("id", id);
+src\routes\admin.tsx:3051:    const { error } = await supabase.from("reviews").update({ is_approved: false }).eq("id", id);
+src\routes\admin.tsx:3059:    const { error } = await supabase.from("reviews").delete().eq("id", id);
+src\routes\admin.tsx:3072:    const { error } = await supabase.from("reviews").update({
+src\routes\admin.tsx:3084:    const { data: { user } } = await supabase.auth.getUser();
+src\routes\admin.tsx:3094:      const { error: upErr } = await supabase.storage
+src\routes\admin.tsx:3098:      imageUrl = supabase.storage.from("course-assets").getPublicUrl(path).data.publicUrl;
+src\routes\admin.tsx:3100:    const { error } = await supabase.from("reviews").insert({
+src\routes\admin.tsx:3315:    const { error } = await supabase.rpc("admin_reset_user_devices", { _user_id: student.id });
+src\routes\admin.tsx:3336:      const { data, error } = await supabase
+src\routes\admin.tsx:3355:    const { error } = await supabase.rpc("set_max_devices", { _max: value });
+src\routes\admin.tsx:3402:        supabase.from("app_settings").select("value").eq("key", "meta_pixel_ids").maybeSingle(),
+src\routes\admin.tsx:3403:        supabase.from("app_settings").select("value").eq("key", "meta_feed_token").maybeSingle(),
+src\routes\admin.tsx:3431:    const { error } = await supabase.from("app_settings").upsert({
+src\routes\admin.tsx:3461:    const { error } = await supabase.from("app_settings").upsert({
+src\routes\admin.tsx:3503:    const { error } = await supabase.from("app_settings").upsert({
+src\routes\admin.tsx:3521:    const { error } = await supabase.from("app_settings").upsert({
+src\routes\admin_.course-sessions.$courseId.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\admin_.course-sessions.$courseId.tsx:129:        const { data: enrolledAll } = await supabase.from("enrollments").select("user_id").eq("course_id", courseId).eq("status", "active");
+src\routes\admin_.course-sessions.$courseId.tsx:143:          const { error: notifErr } = await supabase.from("notifications").insert(notifications);
+src\routes\admin_.course-sessions.$courseId.tsx:149:            const { data: profs } = await supabase.from("profiles").select("id,email,name").in("id", userIds);
+src\routes\admin_.course-sessions.$courseId.tsx:150:            const { data: { session } } = await supabase.auth.getSession();
+src\routes\admin_.course-sessions.$courseId.tsx:545:    const { data, error } = await supabase
+src\routes\admin_.course-sessions.$courseId.tsx:803:    const { data } = await supabase
+src\routes\admin_.courses.$courseId.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\admin_.courses.$courseId.tsx:289:          await supabase.storage.from("course-videos").remove([l.video_url]);
+src\routes\admin_.courses.$courseId.tsx:409:        await supabase.storage.from("course-videos").remove([lesson.video_url]);
+src\routes\admin_.courses.$courseId.tsx:431:      await supabase.storage.from("course-videos").remove([lesson.video_url]);
+src\routes\admin_.courses.$courseId.tsx:448:        await supabase.storage.from("course-videos").remove([lesson.video_url]);
+src\routes\admin_.courses.$courseId.tsx:472:          await supabase.storage.from("course-videos").remove([lesson.video_url]);
+src\routes\admin_.courses.$courseId.tsx:697:    const { data, error } = await supabase.storage.from("course-materials").createSignedUrl(path, 300);
+src\routes\admin_.login.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\admin_.login.tsx:14:    const { data: { session } } = await supabase.auth.getSession();
+src\routes\admin_.login.tsx:16:    const { data: isAdmin } = await supabase.rpc("has_role", {
+src\routes\admin_.login.tsx:41:    const { data: { session } } = await supabase.auth.getSession();
+src\routes\admin_.login.tsx:43:    const { data: isAdmin } = await supabase.rpc("has_role", {
+src\routes\admin_.login.tsx:49:      await supabase.auth.signOut();
+src\routes\admin_.support.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\admin_.support.tsx:61:    const { data } = await supabase
+src\routes\admin_.support.tsx:67:    const { data: profs } = await supabase.from("profiles").select("id,name,email").in("id", ids);
+src\routes\admin_.support.tsx:80:      const { data: sess } = await supabase.auth.getSession();
+src\routes\admin_.support.tsx:111:    const { error } = await supabase
+src\routes\checkout.$courseId.tsx:4:import { supabase } from "@/integrations/supabase/client";
+src\routes\checkout.$courseId.tsx:95:    supabase
+src\routes\checkout.$courseId.tsx:186:    const { data, error } = await supabase.rpc("validate_coupon", { _code: coupon.trim() });
+src\routes\checkout-bundle.tsx:10:import { supabase } from "@/integrations/supabase/client";
+src\routes\checkout-bundle.tsx:47:    supabase
+src\routes\chat.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\chat.tsx:57:      const { data } = await supabase
+src\routes\chat.tsx:67:        const { data: profs } = await supabase
+src\routes\chat.tsx:85:        const { data: readsData } = await supabase
+src\routes\chat.tsx:99:    const channel = supabase.channel(`chat-room-${user.id}-${Date.now()}-${Math.random().toString(36).slice(2)}`);
+src\routes\chat.tsx:106:          const { data: profs } = await supabase
+src\routes\chat.tsx:140:          const { data: profs } = await supabase
+src\routes\chat.tsx:153:      supabase.removeChannel(channel);
+src\routes\chat.tsx:169:    supabase.from("chat_message_reads").upsert(rows, { onConflict: "message_id,user_id" }).then(({ error }) => {
+src\routes\chat.tsx:191:    const ch = supabase.channel(`online-users-${user.id}-${Date.now()}`, {
+src\routes\chat.tsx:209:      supabase.removeChannel(ch);
+src\routes\email\unsubscribe.ts:1:import { createClient } from '@supabase/supabase-js'
+src\routes\email\unsubscribe.ts:30:        const supabase = createClient(supabaseUrl, supabaseServiceKey)
+src\routes\email\unsubscribe.ts:33:        const { data: tokenRecord, error: lookupError } = await supabase
+src\routes\email\unsubscribe.ts:93:        const supabase = createClient(supabaseUrl, supabaseServiceKey)
+src\routes\email\unsubscribe.ts:96:        const { data: tokenRecord, error: lookupError } = await supabase
+src\routes\email\unsubscribe.ts:111:        const { data: updated, error: updateError } = await supabase
+src\routes\email\unsubscribe.ts:129:        const { error: suppressError } = await supabase
+src\routes\dashboard.tsx:4:import { supabase } from "@/integrations/supabase/client";
+src\routes\dashboard.tsx:126:        const { data: lp } = await supabase
+src\routes\dashboard.tsx:607:      const { data: existing } = await supabase
+src\routes\dashboard.tsx:706:      let query = supabase
+src\routes\dashboard.tsx:715:        const { data: activeEnrollment } = await supabase
+src\routes\courses_.$slug.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\courses_.$slug.tsx:127:    const { data: rv } = await supabase.rpc("get_public_reviews", { _course_id: courseId, _limit: 200 });
+src\routes\courses_.$slug.tsx:136:      const { data: own } = await supabase
+src\routes\courses_.$slug.tsx:216:    const { error } = await supabase.from("reviews").insert({
+src\routes\courses_.$slug.tsx:236:    const { error } = await supabase.from("reviews").update({ comment: text, rating: editRating }).eq("id", id);
+src\routes\courses_.$slug.tsx:245:    const { error } = await supabase.from("reviews").delete().eq("id", id);
+src\routes\courses_.$slug.tsx:505:                                    const { data, error } = await supabase
+src\routes\payment.callback.tsx:10:import { supabase } from "@/integrations/supabase/client";
+src\routes\payment.callback.tsx:66:          const { data: row } = await supabase
+src\routes\lovable\email\transactional\send.ts:3:import { createClient } from '@supabase/supabase-js'
+src\routes\lovable\email\transactional\send.ts:55:        const supabase = createClient(supabaseUrl, supabaseServiceKey)
+src\routes\lovable\email\transactional\send.ts:56:        const { data: { user }, error: authError } = await supabase.auth.getUser(token)
+src\routes\lovable\email\transactional\send.ts:64:        const { data: roles } = await supabase
+src\routes\lovable\email\transactional\send.ts:131:        const { data: suppressed, error: suppressionError } = await supabase
+src\routes\lovable\email\transactional\send.ts:150:          await supabase.from('email_send_log').insert({
+src\routes\lovable\email\transactional\send.ts:169:        const { data: existingToken, error: tokenLookupError } = await supabase
+src\routes\lovable\email\transactional\send.ts:180:          await supabase.from('email_send_log').insert({
+src\routes\lovable\email\transactional\send.ts:199:          const { error: tokenError } = await supabase
+src\routes\lovable\email\transactional\send.ts:210:            await supabase.from('email_send_log').insert({
+src\routes\lovable\email\transactional\send.ts:225:          const { data: storedToken, error: reReadError } = await supabase
+src\routes\lovable\email\transactional\send.ts:236:            await supabase.from('email_send_log').insert({
+src\routes\lovable\email\transactional\send.ts:255:          await supabase.from('email_send_log').insert({
+src\routes\lovable\email\transactional\send.ts:281:        await supabase.from('email_send_log').insert({
+src\routes\lovable\email\transactional\send.ts:288:        const { error: enqueueError } = await supabase.rpc('enqueue_email', {
+src\routes\lovable\email\transactional\send.ts:313:          await supabase.from('email_send_log').insert({
+src\routes\lovable\email\suppression.ts:1:import { createClient } from '@supabase/supabase-js'
+src\routes\lovable\email\suppression.ts:101:        const supabase = createClient(supabaseUrl, supabaseServiceKey)
+src\routes\lovable\email\suppression.ts:105:        const { error: suppressError } = await supabase
+src\routes\lovable\email\suppression.ts:128:        const { error: insertError } = await supabase
+src\routes\lovable\email\queue\process.ts:2:import { createClient, type SupabaseClient } from '@supabase/supabase-js'
+src\routes\lovable\email\queue\process.ts:39:  supabase: SupabaseClient<any, any>,
+src\routes\lovable\email\queue\process.ts:45:  await supabase.from('email_send_log').insert({
+src\routes\lovable\email\queue\process.ts:52:  const { error } = await supabase.rpc('move_to_dlq', {
+src\routes\lovable\email\queue\process.ts:91:        const supabase: SupabaseClient<any, any> = createClient(supabaseUrl, supabaseServiceKey)
+src\routes\lovable\email\queue\process.ts:94:        const { data: state } = await supabase
+src\routes\lovable\email\queue\process.ts:114:          const { data: messages, error: readError } = await supabase.rpc('read_email_batch', {
+src\routes\lovable\email\queue\process.ts:141:            const { data: failedRows, error: failedRowsError } = await supabase
+src\routes\lovable\email\queue\process.ts:186:                await moveToDlq(supabase, queue, msg, `TTL exceeded (${ttlMinutes[queue]} minutes)`)
+src\routes\lovable\email\queue\process.ts:193:              await moveToDlq(supabase, queue, msg, `Max retries (${MAX_RETRIES}) exceeded (attempted ${failedAttempts} times)`)
+src\routes\lovable\email\queue\process.ts:199:              const { data: alreadySent } = await supabase
+src\routes\lovable\email\queue\process.ts:212:                const { error: dupDelError } = await supabase.rpc('delete_email', {
+src\routes\lovable\email\queue\process.ts:243:              await supabase.from('email_send_log').insert({
+src\routes\lovable\email\queue\process.ts:251:              const { error: delError } = await supabase.rpc('delete_email', {
+src\routes\lovable\email\queue\process.ts:270:                await supabase.from('email_send_log').insert({
+src\routes\lovable\email\queue\process.ts:279:                await supabase
+src\routes\lovable\email\queue\process.ts:296:                await moveToDlq(supabase, queue, msg, errorMsg.slice(0, 1000))
+src\routes\lovable\email\queue\process.ts:301:              await supabase.from('email_send_log').insert({
+src\routes\api\public\payments\webhook.ts:2:import { createClient } from "@supabase/supabase-js";
+src\routes\lovable\email\auth\webhook.ts:5:import { createClient } from '@supabase/supabase-js'
+src\routes\lovable\email\auth\webhook.ts:194:        const supabase = createClient(supabaseUrl, supabaseServiceKey)
+src\routes\lovable\email\auth\webhook.ts:198:        await supabase.from('email_send_log').insert({
+src\routes\lovable\email\auth\webhook.ts:205:        const { error: enqueueError } = await supabase.rpc('enqueue_email', {
+src\routes\lovable\email\auth\webhook.ts:224:          await supabase.from('email_send_log').insert({
+src\routes\api\public\payments\retry-failures.ts:2:import { createClient } from "@supabase/supabase-js";
+src\routes\api\public\payments\kashier-webhook.ts:3:import { createClient } from "@supabase/supabase-js";
+src\routes\learn.$slug.tsx:3:import { supabase } from "@/integrations/supabase/client";
+src\routes\learn.$slug.tsx:149:      const { data, error } = await supabase.storage
+src\routes\learn.$slug.tsx:256:          const { data } = await supabase.from("live_sessions").select("*").eq("course_id", c.id).order("scheduled_at", { ascending: false });
+src\routes\learn.$slug.tsx:268:      const tasksP = supabase
+src\routes\learn.$slug.tsx:278:            const { data: subs } = await supabase
+src\routes\learn.$slug.tsx:302:      const reviewP = supabase
+src\routes\learn.$slug.tsx:435:    const { data, error } = await supabase.storage.from("course-materials").createSignedUrl(path, 300);
+src\routes\learn.$slug.tsx:439:  const recordingUrl = (path: string) => path.startsWith("http") ? path : supabase.storage.from("course-videos").getPublicUrl(path).data.publicUrl;
+src\routes\learn.$slug.tsx:447:    const { data, error } = await supabase
+src\routes\learn.$slug.tsx:471:    const { data, error } = await supabase
+src\routes\learn.$slug.tsx:486:    const { error } = await supabase.from("reviews").delete().eq("id", myReview.id);
+src\start.ts:2:import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
+src\server\payments.functions.ts:3:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\payment-e2e.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\payment-e2e.functions.ts:3:import { supabaseAdmin } from "@/integrations/supabase/client.server";
+src\lib\payment-e2e.functions.ts:6:  const { data: roles } = await (supabaseAdmin as any)
+src\lib\payment-e2e.functions.ts:24:    const admin: any = supabaseAdmin;
+src\lib\recording-sync.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\recording-sync.functions.ts:250:  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\recording-sync.functions.ts:252:  const { data: existing } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:255:  const { data: maxRow } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:259:  const { data: created, error } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:274:  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\recording-sync.functions.ts:278:    const { data: mod } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:284:  const { data: siblings } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:298:      await supabaseAdmin
+src\lib\recording-sync.functions.ts:306:  const { data, error } = await supabaseAdmin.from("lessons").insert({
+src\lib\recording-sync.functions.ts:451:  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\recording-sync.functions.ts:454:  const { data: course } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:459:  const { data: enrollments } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:465:  const { data: adminRow } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:479:    await supabaseAdmin.from("notifications").insert(rows.slice(i, i + chunkSize));
+src\lib\recording-sync.functions.ts:601:    const { data: isAdmin } = await context.supabase.rpc("has_role", {
+src\lib\recording-sync.functions.ts:605:    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\recording-sync.functions.ts:607:    const { data: s } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:616:    const { data: whEvents } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:770:  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+src\lib\recording-sync.functions.ts:775:  const { data: sessions } = await supabaseAdmin
+src\lib\recording-sync.functions.ts:796:    await supabaseAdmin
+src\lib\meet-config.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\order-audit.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\order-audit.functions.ts:3:import { supabaseAdmin } from "@/integrations/supabase/client.server";
+src\lib\order-audit.functions.ts:15:    const { data: roles } = await (supabaseAdmin as any)
+src\lib\order-audit.functions.ts:22:    const admin: any = supabaseAdmin;
+src\lib\translate.functions.ts:3:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\translate.functions.ts:25:    const { data: isAdmin } = await context.supabase.rpc("has_role", {
+src\integrations\supabase\auth-middleware.ts:3:import { createClient } from '@supabase/supabase-js'
+src\integrations\supabase\auth-middleware.ts:14:  const supabase = createClient<Database>(url, key, { global: { headers: { Authorization: `Bearer ${token}` } }, auth: { storage: undefined, persistSession: false, autoRefreshToken: false } });
+src\integrations\supabase\auth-middleware.ts:15:  const { data, error } = await supabase.auth.getClaims(token);
+src\integrations\supabase\auth-middleware.ts:17:  return next({ context: { supabase, userId: data.claims.sub, claims: data.claims } });
+src\integrations\supabase\client.server.ts:5:import { createClient } from '@supabase/supabase-js';
+src\integrations\supabase\client.server.ts:35:// Import like: import { supabaseAdmin } from "@/integrations/supabase/client.server";
+src\integrations\supabase\client.server.ts:36:export const supabaseAdmin = new Proxy({} as ReturnType<typeof createSupabaseAdminClient>, {
+src\integrations\supabase\client.ts:2:import { createClient } from '@supabase/supabase-js';
+src\integrations\supabase\client.ts:32:// Import the supabase client like this:
+src\integrations\supabase\client.ts:33:// import { supabase } from "@/integrations/supabase/client";
+src\integrations\supabase\client.ts:34:export const supabase = new Proxy({} as ReturnType<typeof createSupabaseClient>, {
+src\lib\zoom-config.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\zoom.functions.ts:2:import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
+src\lib\zoom.functions.ts:33:    const { data: isAdmin } = await context.supabase.rpc("has_role", {

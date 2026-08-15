@@ -1,0 +1,7 @@
+const fs = require('fs'); const { Client } = require('pg');
+const sql = `
+create table if not exists public.certificates (id uuid primary key default gen_random_uuid(), user_id uuid not null references public.profiles(id) on delete cascade, course_id uuid not null references public.courses(id) on delete cascade, certificate_code varchar(120) not null unique, issued_at timestamptz not null default now(), file_url text, unique(user_id, course_id));
+create table if not exists public.chat_message_reads (message_id uuid not null references public.chat_messages(id) on delete cascade, user_id uuid not null references public.profiles(id) on delete cascade, read_at timestamptz not null default now(), primary key(message_id,user_id));
+create table if not exists public.notification_reads (user_id uuid not null references public.profiles(id) on delete cascade, notification_id uuid not null references public.notifications(id) on delete cascade, read_at timestamptz not null default now(), primary key(user_id,notification_id));`;
+const c = new Client({host:'db.uthgyqxpkbyssyefsnli.supabase.co',port:5432,database:'postgres',user:'postgres',password:process.env.SUPABASE_DB_PASSWORD,ssl:{rejectUnauthorized:false},connectionTimeoutMillis:8000});
+(async()=>{try{await c.connect(); await c.query(sql); console.log('ok-direct');}catch(e){console.log('skip-db-direct '+e.message)} finally{try{await c.end()}catch{}}})();
